@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signup</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Create Account</h1>
+    <form id="signupPageForm">
+      <label>Username<br /><input name="username" required /></label>
+      <label>Password<br /><input name="password" type="password" required /></label>
+      <label>Phone number<br /><input name="phone" placeholder="e.g. 555000101" /></label>
+      <label>Role (optional)<br /><select name="role"><option value="reception">reception</option><option value="staff">staff</option></select></label>
+      <button type="submit">Create account</button>
+    </form>
+    <div id="signupMessage" style="margin-top:12px"></div>
+    <p><a href="/">Back to login</a></p>
+  </main>
+  <script>
+    function toast(msg,isError=false){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; t.style.background = isError? '#c6302c' : '#1b9a2f'; document.body.appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300)},3200); }
+    function validatePassword(p){ return typeof p === 'string' && p.length >= 8 && /[0-9]/.test(p) && /[A-Za-z]/.test(p); }
+    document.getElementById('signupPageForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      if (!validatePassword(data.password)){ document.getElementById('signupMessage').textContent='Password must be >=8 chars and include letters & numbers'; toast('Weak password', true); return; }
+      const res = await fetch('/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+      const j = await res.json();
+      if (!res.ok){ document.getElementById('signupMessage').textContent = j.message || 'Signup failed'; toast(j.message || 'Signup failed', true); return; }
+      document.getElementById('signupMessage').textContent = 'Signup successful. Redirecting to login...'; toast('Signup successful', false);
+      setTimeout(()=> location='/', 1400);
+    });
+  </script>
+</body>
+</html>

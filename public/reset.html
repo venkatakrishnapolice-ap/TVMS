@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reset Password</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Reset Password</h1>
+    <form id="resetForm">
+      <label>Reset Token<br /><input name="token" required /></label>
+      <label>New password<br /><input name="newPassword" type="password" required /></label>
+      <button type="submit">Reset Password</button>
+    </form>
+    <div id="resetMessage" style="margin-top:12px"></div>
+    <p><a href="/">Back to login</a></p>
+  </main>
+  <script>
+  function toast(msg,isError){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; t.style.background = isError? '#c6302c' : '#1b9a2f'; document.body.appendChild(t); setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300)},3200); }
+  function validatePassword(p){ return typeof p === 'string' && p.length >= 8 && /[0-9]/.test(p) && /[A-Za-z]/.test(p); }
+  // prefill token from query
+  (function(){ const params = new URLSearchParams(location.search); const t = params.get('token'); if (t) document.querySelector('[name="token"]').value = t; })();
+  document.getElementById('resetForm').addEventListener('submit', async (e)=>{ e.preventDefault(); const data = Object.fromEntries(new FormData(e.target).entries()); if (!validatePassword(data.newPassword)){ document.getElementById('resetMessage').textContent='Password must be >=8 chars and include letters & numbers'; toast('Weak password', true); return; } const res = await fetch('/api/auth/reset-password', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); const j = await res.json(); if (!res.ok){ document.getElementById('resetMessage').textContent = j.message || 'Error'; toast(j.message || 'Error', true); return; } document.getElementById('resetMessage').textContent = 'Password reset successful. You may login now.'; toast('Password reset', false); setTimeout(()=> location='/', 1600); });
+  </script>
+</body>
+</html>

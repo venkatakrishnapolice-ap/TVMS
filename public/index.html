@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visitors System — Login</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="home">
+  <main class="container">
+    <h1>TEMPLE VISITORS MANAGEMENT SYSTEM</h1>
+    <!-- Add ttd logo -->
+        
+    <div class="tabs">
+      <button class="tab" data-tab="login">Login</button>
+      <button class="tab" data-tab="signup">Signup</button>
+      <button class="tab" data-tab="change">Change Password</button>
+      <button class="tab" data-tab="forgot">Forgot Password</button>
+    </div>
+
+    <div id="formMessage" aria-live="polite" style="margin-bottom:8px"></div>
+
+    <div id="tab-login" class="tab-panel">
+      <form id="loginForm">
+        <label>Username<br /><input name="username" required /></label>
+        <label>Password<br /><input name="password" type="password" required /></label>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <div id="tab-signup" class="tab-panel" style="display:none">
+      <form id="signupForm">
+        <label>Username<br /><input name="username" required /></label>
+        <label>Password<br /><input name="password" type="password" required /></label>
+        <label>Role (optional)<br /><select name="role"><option value="reception">reception</option><option value="officer">Officer</option><option value="staff">Staff</option></select></label>
+        <button type="submit">Signup</button>
+      </form>
+    </div>
+
+    <div id="tab-change" class="tab-panel" style="display:none">
+      <form id="changePwLoginForm">
+        <label>Username<br /><input name="username" required /></label>
+        <label>Current password<br /><input name="currentPassword" type="password" required /></label>
+        <label>New password<br /><input name="newPassword" type="password" required /></label>
+        <button type="submit">Change Password</button>
+      </form>
+    </div>
+
+    <div id="tab-forgot" class="tab-panel" style="display:none">
+      <form id="forgotForm">
+        <label>Username<br /><input name="username" required /></label>
+        <button type="submit">Send Reset Link</button>
+      </form>
+      <small>For demo, the reset link will be printed to the server console.</small>
+    </div>
+    
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

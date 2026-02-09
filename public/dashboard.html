@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Visitors</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h2>Visitors Dashboard</h2>
+    <div>
+      <span id="who"></span>
+      <a class="tab-link" href="/template.html">Slip Template</a>
+      <button id="logout">Logout</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h3>Add Visitor</h3>
+      <form id="visitorForm">
+        <input name="name" placeholder="Name" required />
+        <input name="phone" placeholder="Phone" />
+        <input name="idNo" placeholder="ID No" />
+        <input name="department" placeholder="Department" />
+        <input name="purpose" placeholder="Purpose" />
+        
+        <!-- Webcam Capture Field -->
+        <div id="webcamSection" style="margin-top: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold;">Capture Photo (Optional)</label>
+          <div id="webcamContainer" style="text-align: center;">
+            <video id="webcam" autoplay playsinline style="width: 25%; max-width: 320px; border-radius: 4px; margin-bottom: 10px;"></video>
+            <input type="hidden" id="capturedImage" name="capturedImage" />
+            <div>
+              <button type="button" id="captureBtn" style="padding: 8px 16px; margin-right: 10px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                📷 Capture Photo
+              </button>
+              <button type="button" id="toggleWebcamBtn" style="padding: 8px 16px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                🎥 Start Camera
+              </button>
+            </div>
+            <div id="capturedImagePreview" style="margin-top: 10px;"></div>
+          </div>
+        </div>
+        
+        <button type="submit" style="margin-top: 15px;">Add Visitor</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Records</h3>
+      <div class="toolbar">
+        <input id="search" placeholder="Search name/phone/id/purpose" />
+        <button id="export">Export CSV</button>
+      </div>
+      <table id="list">
+        <thead><tr><th>Name</th><th>Phone</th><th>ID</th><th>Purpose</th><th>Department</th><th>At</th><th>Slip</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Removed Online Users and Change Password sections as requested -->
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
